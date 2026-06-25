@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Tracker 💵 </title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>💵 Personal Finance Tracker 💵</h1>
+            <button id="themeBtn">🌙 Dark Mode</button>
+        </div>
+
+        <!-- Warning Banner -->
+        <div id="warningBanner" class="warning-banner"></div>
+
+        <!-- Finance Form -->
+        <form id="financeForm">
+
+            <div class="form-group">
+                <label for="salary">Total Salary</label>
+                <input
+                    type="number"
+                    id="salary"
+                    placeholder="Enter total salary"
+                    min="0"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="expenseName">Expense Name</label>
+                <input
+                    type="text"
+                    id="expenseName"
+                    placeholder="Enter expense name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="expenseAmount">Expense Amount</label>
+                <input
+                    type="number"
+                    id="expenseAmount"
+                    placeholder="Enter expense amount"
+                    min="0"
+                    required
+                >
+            </div>
+
+            <button type="submit">Add Expense</button>
+
+        </form>
+
+        <!-- Error Message -->
+        <p id="errorMsg" class="error-message"></p>
+
+        <!-- Summary Section -->
+
+        <div class="summary">
+
+            <div class="card">
+                <h3>💰 Total Salary</h3>
+                <p id="salaryDisplay">₹0</p>
+            </div>
+
+            <div class="card">
+                <h3>💸 Total Expenses</h3>
+                <p id="expensesDisplay">₹0</p>
+            </div>
+
+            <div class="card">
+                <h3>🏦 Remaining Balance</h3>
+                <p id="balanceDisplay">₹0</p>
+            </div>
+
+        </div>
+
+        <!-- Budget Usage Section -->
+
+        <div class="budget-section">
+            <h3>Budget Usage</h3>
+
+            <div class="progress-bar">
+                <div id="progress"></div>
+            </div>
+
+            <p id="progressText">0%</p>
+        </div> 
+
+        <!-- Currency Selector -->
+        <div class="currency-section">
+            <label for="currencySelect">Currency:</label>
+
+            <select id="currencySelect">
+                <option value="INR">INR</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+            </select>
+        </div>
+
+        <!-- Expense List -->
+        <div class="expense-section">
+
+            <h2>Expense List</h2>
+
+            <ul id="expenseList"></ul>
+
+        </div>
+
+        <!-- chart section -->
+            <div class="charts-wrapper">
+
+                <div class="chart-box">
+                    <h2>Expense vs Remaining Balance</h2>
+                    <canvas id="salaryExpenseChart"></canvas>
+                </div>
+
+                <div class="chart-box">
+                    <h2>Expense Breakdown</h2>
+                    <canvas id="expenseBreakdownChart"></canvas>
+                </div>
+
+            </div>
+
+
+        <!-- Download PDF -->
+        <div class="report-section">
+
+            <button id="downloadPdf">
+                Download Report (PDF)
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
