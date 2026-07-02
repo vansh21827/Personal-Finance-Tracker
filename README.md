@@ -23,7 +23,7 @@ Technologies Used
 5 jsPDF
 6 Browser Local Storage API
 
-Working Site URL: https://vercel.com/prodesk-it/personal-finance-tracker
+Working Site URL: https://personal-finance-tracker-qxj1w1s3v-prodesk-it.vercel.app
 
 Screenshots
 <img width="1796" height="902" alt="Screenshot 2026-06-25 220657" src="https://github.com/user-attachments/assets/008b5d1c-eba8-4f0c-9c54-aa835629db08" />
